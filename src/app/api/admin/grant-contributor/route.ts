@@ -3,11 +3,15 @@ import prisma from '@/lib/prisma';
 import { getUser } from '@/lib/supabase/server';
 import { isSuperAdmin } from '@/lib/admin';
 import { grantContributorTokens } from '@/lib/chatbot/rate-limit';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!LEKRONORIUM_ENABLED) {
+      return NextResponse.json({ error: 'LeKronorium is currently disabled' }, { status: 503 });
+    }
     const supabaseUser = await getUser();
     if (!supabaseUser) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 

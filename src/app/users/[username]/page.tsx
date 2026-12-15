@@ -72,6 +72,7 @@ import { getGameDisplayShortName, isBo3CustomGame } from '@/lib/bo3-custom';
 import { getDisplayAvatarUrl } from '@/lib/avatar';
 import { getBo4DifficultyLabel } from '@/lib/bo4';
 import { formatCompletionTime } from '@/components/ui/time-input';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 import type { UserProfile, UserMapStats } from '@/types';
 import {
   Trophy,
@@ -1248,7 +1249,7 @@ export default function UserProfilePage() {
                       {viewedUserIsEasterEggAdmin ? 'Remove easter egg admin' : 'Grant easter egg admin'}
                     </Button>
                   )}
-                  {!isOwnProfile && adminMe?.isSuperAdmin && !viewedUserIsContributor && (
+                  {LEKRONORIUM_ENABLED && !isOwnProfile && adminMe?.isSuperAdmin && !viewedUserIsContributor && (
                     <Button
                       variant="secondary"
                       size="sm"

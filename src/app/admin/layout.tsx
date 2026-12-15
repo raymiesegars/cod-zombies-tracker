@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Bot, ShieldCheck, MessageSquare, History, Trophy, Egg, Award, BookOpen, MapPin, GitMerge, Map, Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 
 const tabs = [
   { href: '/admin/verification', label: 'Verification', icon: ShieldCheck, badgeKey: 'pending' as const },
@@ -18,7 +19,9 @@ const tabs = [
   { href: '/admin/maps', label: 'Maps', icon: Map, badgeKey: null, superAdminOnly: true },
   { href: '/admin/user-merge', label: 'User Merge', icon: GitMerge, badgeKey: null, superAdminOnly: true },
   { href: '/admin/zcs3', label: 'ZCS-3', icon: Heart, badgeKey: null, superAdminOnly: true },
-  { href: '/admin/chatbot', label: 'LeKronorium', icon: Bot, badgeKey: null },
+  ...(LEKRONORIUM_ENABLED
+    ? [{ href: '/admin/chatbot', label: 'LeKronorium', icon: Bot, badgeKey: null as const }]
+    : []),
   { href: '/rules', label: 'Rules', icon: BookOpen, badgeKey: null, superAdminOnly: true },
 ];
 
