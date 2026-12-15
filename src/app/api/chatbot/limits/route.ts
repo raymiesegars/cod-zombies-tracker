@@ -2,11 +2,18 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getUser } from '@/lib/supabase/server';
 import { getChatbotTokens } from '@/lib/chatbot/rate-limit';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
+    if (!LEKRONORIUM_ENABLED) {
+      return NextResponse.json(
+        { remaining: 0, isAdmin: false, signedIn: false, nextRefillAt: null, disabled: true },
+        { status: 503 }
+      );
+    }
     const supabaseUser = await getUser();
     if (!supabaseUser) {
       return NextResponse.json({ remaining: 0, isAdmin: false, signedIn: false, nextRefillAt: null });

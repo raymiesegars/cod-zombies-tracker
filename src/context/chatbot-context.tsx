@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import React, { createContext, useContext, useState, useCallback } from 'react';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 
 const MAX_CHAT_MESSAGES = 10;
 
@@ -37,6 +38,11 @@ export function ChatbotProvider({ children }: { children: React.ReactNode }) {
     },
     []
   );
+
+  // Feature off: no context → useChatbot() is null → all triggers/promos hide.
+  if (!LEKRONORIUM_ENABLED) {
+    return <>{children}</>;
+  }
 
   return (
     <ChatbotContext.Provider value={{ isOpen, openChatbot, closeChatbot, messages, setMessages }}>

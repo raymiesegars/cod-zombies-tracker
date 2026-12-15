@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | CoD Zombies Tracker',
   },
   description:
-    'CZT - Free CoD Zombies tracker: Easter egg guides, challenges, speedruns, leaderboards, co-op logging, verified runs, XP and ranks. Custom Zombies—browse and submit community maps. Ask LeKronorium—our AI with exclusive zombies knowledge. WW2, IW, AW, Vanguard, MW2. Find group, friends, messaging. No ads.',
+    'CZT - Free CoD Zombies tracker: Easter egg guides, challenges, speedruns, leaderboards, co-op logging, verified runs, XP and ranks. Custom Zombies—browse and submit community maps. WW2, IW, AW, Vanguard, MW2. Find group, friends, messaging. No ads.',
   keywords: [
     'CZT',
     'CZT CoD Zombies',
@@ -60,9 +60,6 @@ export const metadata: Metadata = {
     'MW2 Zombies',
     'Zombies progress tracker',
     'Zombies achievements',
-    'LeKronorium',
-    'Zombies chatbot',
-    'Zombies AI',
     'Easter egg speedrun',
     'No Downs',
     'Pistol Only',

@@ -4,6 +4,7 @@ import { getUser } from '@/lib/supabase/server';
 import { getChatbotTokens, consumeChatbotToken } from '@/lib/chatbot/rate-limit';
 import { buildChatbotContext } from '@/lib/chatbot/context';
 import { looksLikeAbuse, isOffTopic } from '@/lib/chatbot/abuse-check';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 import OpenAI from 'openai';
 
 export const dynamic = 'force-dynamic';
@@ -133,6 +134,9 @@ When you use ${UNKNOWN_MARKER}, your reply must follow this structure exactly. P
 
 export async function POST(request: NextRequest) {
   try {
+    if (!LEKRONORIUM_ENABLED) {
+      return NextResponse.json({ error: 'LeKronorium is temporarily unavailable' }, { status: 503 });
+    }
     const supabaseUser = await getUser();
     if (!supabaseUser) {
       return NextResponse.json({ error: 'Sign in to use the chatbot' }, { status: 401 });

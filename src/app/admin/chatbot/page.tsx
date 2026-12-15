@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, Button, Input } from '@/components/ui';
 import { Bot, Loader2, Send, CheckCircle2, XCircle, MessageCircleQuestion, Gift } from 'lucide-react';
+import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 
 const CATEGORIES = [
   { value: '', label: '— Select category (optional) —' },
@@ -33,6 +34,20 @@ type UnansweredItem = {
 };
 
 export default function AdminChatbotPage() {
+  if (!LEKRONORIUM_ENABLED) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <p className="text-bunker-400">LeKronorium is currently disabled site-wide.</p>
+        <Link href="/admin/verification" className="text-blood-400 hover:underline mt-2 inline-block">
+          Back to admin
+        </Link>
+      </div>
+    );
+  }
+  return <AdminChatbotPageEnabled />;
+}
+
+function AdminChatbotPageEnabled() {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('');
   const [content, setContent] = useState('');
