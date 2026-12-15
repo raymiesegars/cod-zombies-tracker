@@ -9,9 +9,10 @@ import { Button, Logo, MapIcon, MysteryBoxIcon } from '@/components/ui';
 import { UserWithRank } from '@/components/game';
 import { cn } from '@/lib/utils';
 import { NotificationsDropdown } from '@/components/layout/notifications-dropdown';
-import { ChatbotTrigger } from '@/components/chatbot/chatbot-trigger';
-import { useChatbot } from '@/context/chatbot-context';
-import { Menu, X, LogOut, User, Settings, Trophy, Medal, Users, PenLine, ChevronDown, ShieldCheck, MessageSquare, BookOpen, Bot } from 'lucide-react';
+// LeKronorium temporarily disabled
+// import { ChatbotTrigger } from '@/components/chatbot/chatbot-trigger';
+// import { useChatbot } from '@/context/chatbot-context';
+import { Menu, X, LogOut, User, Settings, Trophy, Medal, Users, PenLine, ChevronDown, ShieldCheck, MessageSquare, BookOpen } from 'lucide-react';
 import { useLogProgressModal } from '@/context/log-progress-modal-context';
 
 const DISCORD_URL = 'https://discord.gg/Gc6Cnt7XxT';
@@ -35,7 +36,7 @@ export function Navbar() {
   const { user, profile, isLoading, signInWithGoogle, signOut } = useAuth();
   const showAuthLoading = useShowLoadingAfter(isLoading, AUTH_LOADING_DELAY_MS);
   const { openLogProgressModal } = useLogProgressModal() ?? {};
-  const chatbot = useChatbot();
+  // const chatbot = useChatbot(); // LeKronorium temporarily disabled
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -88,7 +89,9 @@ export function Navbar() {
                 </Link>
               );
             })}
+            {/* LeKronorium temporarily disabled
             {chatbot && <ChatbotTrigger className="p-2 shrink-0" size={32} label="Ask LeKronorium — site & zombies Q&A" />}
+            */}
             <Link
               href="/mystery-box"
               prefetch={false}
@@ -364,6 +367,7 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              {/* LeKronorium temporarily disabled
               {chatbot && (
                 <button
                   type="button"
@@ -381,6 +385,7 @@ export function Navbar() {
                   <span className="text-xs text-element-400/90 ml-auto">AI Q&A</span>
                 </button>
               )}
+              */}
               <Link
                 href="/mystery-box"
                 prefetch={false}

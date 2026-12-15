@@ -4,9 +4,10 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Bot, ShieldCheck, MessageSquare, History, Trophy, Egg, Award, BookOpen, MapPin, GitMerge, Map, Heart } from 'lucide-react';
+import { ShieldCheck, MessageSquare, History, Trophy, Egg, Award, BookOpen, MapPin, GitMerge, Map, Heart } from 'lucide-react';
+// import { Bot } from 'lucide-react'; // LeKronorium temporarily disabled
 import { cn } from '@/lib/utils';
-import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
+// import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
 
 const tabs = [
   { href: '/admin/verification', label: 'Verification', icon: ShieldCheck, badgeKey: 'pending' as const },
@@ -19,9 +20,8 @@ const tabs = [
   { href: '/admin/maps', label: 'Maps', icon: Map, badgeKey: null, superAdminOnly: true },
   { href: '/admin/user-merge', label: 'User Merge', icon: GitMerge, badgeKey: null, superAdminOnly: true },
   { href: '/admin/zcs3', label: 'ZCS-3', icon: Heart, badgeKey: null, superAdminOnly: true },
-  ...(LEKRONORIUM_ENABLED
-    ? [{ href: '/admin/chatbot', label: 'LeKronorium', icon: Bot, badgeKey: null as const }]
-    : []),
+  // LeKronorium temporarily disabled
+  // { href: '/admin/chatbot', label: 'LeKronorium', icon: Bot, badgeKey: null },
   { href: '/rules', label: 'Rules', icon: BookOpen, badgeKey: null, superAdminOnly: true },
 ];
 

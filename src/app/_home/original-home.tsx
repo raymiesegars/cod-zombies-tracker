@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button, Card, CardContent, Logo, EasterEggIcon, MapIcon, MysteryBoxIcon } from '@/components/ui';
 import { useAuth } from '@/context/auth-context';
-import { useChatbot } from '@/context/chatbot-context';
-import { Trophy, Target, Users, ChevronRight, ChevronDown, Wrench, ExternalLink, PenLine, Medal, BookOpen, Bot, MapPin } from 'lucide-react';
+// import { useChatbot } from '@/context/chatbot-context'; // LeKronorium temporarily disabled
+import { Trophy, Target, Users, ChevronRight, ChevronDown, Wrench, ExternalLink, PenLine, Medal, BookOpen, MapPin } from 'lucide-react';
 import { useLogProgressModal } from '@/context/log-progress-modal-context';
 
 const features = [
@@ -55,7 +55,7 @@ function formatCompact(n: number): string {
 export default function OriginalHomePage() {
   const { user, profile, isLoading: authLoading, signInWithGoogle } = useAuth();
   const { openLogProgressModal } = useLogProgressModal() ?? {};
-  const chatbot = useChatbot();
+  // const chatbot = useChatbot(); // LeKronorium temporarily disabled
   const [homeStats, setHomeStats] = useState<{
     maps: number;
     users: number;
@@ -161,6 +161,7 @@ export default function OriginalHomePage() {
                       Rules
                     </Button>
                   </Link>
+                  {/* LeKronorium temporarily disabled
                   {chatbot && (
                     <Button
                       size="lg"
@@ -174,6 +175,7 @@ export default function OriginalHomePage() {
                       Ask LeKronorium
                     </Button>
                   )}
+                  */}
                 </>
               ) : (
                 <>
@@ -232,7 +234,7 @@ export default function OriginalHomePage() {
         </div>
       </section>
 
-      {/* LeKronorium — Promo (opens chatbot) */}
+      {/* LeKronorium temporarily disabled — Promo (opens chatbot)
       {chatbot && (
         <section className="py-8 sm:py-12 px-4 border-y border-element-900/40 bg-gradient-to-b from-element-950/30 to-bunker-950">
           <button
@@ -257,6 +259,7 @@ export default function OriginalHomePage() {
           </button>
         </section>
       )}
+      */}
 
       {/* Tournaments — Promo */}
       <section className="py-8 sm:py-12 px-4 border-y border-blood-900/40 bg-gradient-to-b from-blood-950/30 to-bunker-950">
