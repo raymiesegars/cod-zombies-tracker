@@ -3,7 +3,7 @@ import { AuthProvider } from '@/context/auth-context';
 import { XpToastProvider } from '@/context/xp-toast-context';
 import { LogProgressModalProvider } from '@/context/log-progress-modal-context';
 import { ActionProgressProvider } from '@/context/action-progress-context';
-import { ChatbotProvider } from '@/context/chatbot-context';
+// import { ChatbotProvider } from '@/context/chatbot-context'; // LeKronorium temporarily disabled
 import { Navbar, Footer, BackToTop, TVRoomBackground, MusicPlayer, AuthLayoutWrapper, MessagingWidget } from '@/components/layout';
 import { SiteUpdatesModal } from '@/components/site-updates-modal';
 import { CustomMapsAnnouncementModal } from '@/components/custom-maps-announcement-modal';
@@ -159,7 +159,9 @@ export default function RootLayout({
             <XpToastProvider>
               <ActionProgressProvider>
               <LogProgressModalProvider>
+                {/* LeKronorium temporarily disabled — wrap with ChatbotProvider to restore
                 <ChatbotProvider>
+                */}
                 <AuthLayoutWrapper>
                   <Navbar />
                   <main className="flex-1">{children}</main>
@@ -171,7 +173,7 @@ export default function RootLayout({
                 <PollVoteReminderModal />
                 <TournamentAnnouncementModal />
               </AuthLayoutWrapper>
-                </ChatbotProvider>
+                {/* </ChatbotProvider> */}
               </LogProgressModalProvider>
               </ActionProgressProvider>
             </XpToastProvider>

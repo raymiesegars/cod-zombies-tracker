@@ -72,7 +72,7 @@ import { getGameDisplayShortName, isBo3CustomGame } from '@/lib/bo3-custom';
 import { getDisplayAvatarUrl } from '@/lib/avatar';
 import { getBo4DifficultyLabel } from '@/lib/bo4';
 import { formatCompletionTime } from '@/components/ui/time-input';
-import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature';
+// import { LEKRONORIUM_ENABLED } from '@/lib/chatbot/feature'; // LeKronorium temporarily disabled
 import type { UserProfile, UserMapStats } from '@/types';
 import {
   Trophy,
@@ -85,7 +85,7 @@ import {
   Filter,
   ShieldPlus,
   ShieldOff,
-  Gift,
+  // Gift, // LeKronorium temporarily disabled (contributor grant)
   Loader2,
   UserPlus,
   Check,
@@ -1249,6 +1249,7 @@ export default function UserProfilePage() {
                       {viewedUserIsEasterEggAdmin ? 'Remove easter egg admin' : 'Grant easter egg admin'}
                     </Button>
                   )}
+                  {/* LeKronorium temporarily disabled — Grant contributor
                   {LEKRONORIUM_ENABLED && !isOwnProfile && adminMe?.isSuperAdmin && !viewedUserIsContributor && (
                     <Button
                       variant="secondary"
@@ -1259,6 +1260,7 @@ export default function UserProfilePage() {
                       Grant contributor
                     </Button>
                   )}
+                  */}
                 </div>
               </div>
               <p className="text-bunker-400 text-sm sm:text-base">@{profile.username}</p>
@@ -1735,7 +1737,7 @@ export default function UserProfilePage() {
         </div>
       </Modal>
 
-      {/* Grant contributor confirmation */}
+      {/* LeKronorium temporarily disabled — Grant contributor confirmation
       <Modal
         isOpen={contributorModalOpen}
         onClose={() => !adminActionLoading && setContributorModalOpen(false)}
@@ -1757,6 +1759,7 @@ export default function UserProfilePage() {
           </Button>
         </div>
       </Modal>
+      */}
     </div>
   );
 }
