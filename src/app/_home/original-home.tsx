@@ -52,7 +52,6 @@ function formatCompact(n: number): string {
   return (n / 1_000_000).toFixed(2).replace(/\.?0+$/, '') + 'M';
 }
 
-/** Preserved original homepage — swap back in page.tsx when the ZCS-3 event ends (move event UI to /events/zcs3). */
 export default function OriginalHomePage() {
   const { user, profile, isLoading: authLoading, signInWithGoogle } = useAuth();
   const { openLogProgressModal } = useLogProgressModal() ?? {};
