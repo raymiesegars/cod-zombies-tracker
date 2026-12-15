@@ -85,7 +85,7 @@ import {
   Filter,
   ShieldPlus,
   ShieldOff,
-  Gift,
+  // Gift, // LeKronorium temporarily disabled (contributor grant)
   Loader2,
   UserPlus,
   Check,
